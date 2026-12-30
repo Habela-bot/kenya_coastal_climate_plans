@@ -11,9 +11,7 @@ Research Questions
 
 Scope: six coastal counties (Mombasa, Kilifi, Kwale, Lamu, Tana River and Taita-Taveta), mainly their County Climate Change Action Plans for 2023–2027.
 
-## Data
-  	
-File	Description	Source
+
 ## Data
 
 | File | Description | Units | Source |
@@ -40,50 +38,52 @@ Both datasets have one row per county. I will join them using county_key in the 
 
 ```
 kenya_coastal_climate_plans/
-├── README.md                    ← project description (this file)
-├── raw_data/                    ← original data, never edited
-│   └── kenya_census_2019_age_sex_county.csv
-├── clean_data/                  ← output of 1_data_clean.ipynb
-│   └── census_2019_coastal_counties_clean.csv
-├── figures/                     ← plots and tables (coming in later scripts)
-└── scripts/                     ← notebooks, numbered in the order they run
-    ├── 0_project_setup.ipynb
-    └── 1_data_clean.ipynb
+├── README.md
+├── raw_data/       ← original census file (climate plan PDFs go in raw_data/plans/)
+├── clean_data/     ← cleaned census table and plan word counts
+├── results/        ← charts
+└── scripts/        ← notebooks, numbered in the order they run
 ```
 # How to run the code
-All scripts are Google Colab notebooks written in R. Run them in number order:
+The scripts are Google Colab notebooks written in R. Each one connects to Google Drive with one Python cell, then switches to the R runtime.
 
-1. **scripts/0_project_setup.ipynb creates the project folder and subfolders in Google Drive.**
-2. **scripts/1_data_clean.ipynb reads the raw census file, keeps the six coastal counties, and writes clean_data/census_2019_coastal_counties_clean.csv.**
-3.**scripts/2_analysis.ipynb (coming soon) will make summary tables and charts of women and youth by county.**
+1. Run `scripts/0_project_setup_.ipynb` to create the project folders in Google Drive.
+2. Put the census CSV from this repository in `raw_data/` in Drive.
+3. Create a `plans` folder inside `raw_data/`, then download the plans listed above into it, using the file names shown.
+4. Run `scripts/1_data_clean.ipynb` to check and clean the census data.
+5. Run `scripts/2_read_plans.ipynb` to read the plans and count keywords.
+6. Run `scripts/3_explore.ipynb` to make the chart in `results/`.
 
-Each notebook mounts Google Drive with one Python cell (drive.mount()), then switches to the R runtime.
-## Data cleaning steps (1_data_clean.ipynb)
-1.**Kept the six coastal counties with filter() and %in%. The raw file covers all 47 counties.**
+## Data cleaning steps
+**Census**
+1. Checked for missing values, repeated rows, and rows where male plus female does not equal the total.
+2. Kept the six coastal counties, using whole-county rows only so that no one is counted twice.
+3. Counted youth aged 18–34 (the definition in Kenya's constitution) from the single-year age rows.
+4. Added percentages of women and youth, and a `county_key` column that matches the plans table.
 
-2.**Kept whole-county rows only (SubCounty == "ALL"). The file also has a row for each sub-county, and the ALL row is their sum, so keeping both would count every person twice.**
+**Climate plans**
+1. Read the text of each PDF with the `pdftools` package.
+2. Counted "women", "youth" and "vulnerable" in each plan, ignoring capital letters.
+3. Divided by total words to get mentions per 1,000 words, because the plans differ in length.
 
-3.**Took each county's population by sex from the Age == "Total" row, kept the columns I need with select(), and added the percentage of women with mutate().**
+## Known data issues
+1. The national census file has missing values, but none are in the coastal county rows used here.
+2. The census total is male plus female. The small number of intersex people counted is not in this table.
+3. Lamu's Climate Change Action Plan (2023–2027) was not found online, so five plans are compared.
+4. Mombasa's plan covers 2023–2050, while the other four cover 2023–2027.
+5. Kwale's plan says 2023–2027 on the cover but 2022–2027 in its page headings.
+6. Text inside images is not counted.
+7. "Vulnerable" can describe places or systems as well as people.
 
-4.**Counted youth aged 18–34, the definition in Kenya's constitution. I used filter(), group_by() and summarise() on the single-age rows 18 to 34 only, because the Age column also contains five-year age groups and totals that would count people more than once.**
-
-5.**Joined the two tables with left_join() by county, and added the percentage of youth with mutate().**
-
-6.**Saved the result to clean_data/ with write_csv().**
-
-## Known data issues:
-1. **County names are in capitals in the raw file, and Taita-Taveta is written TAITA/ TAVETA (a slash and a space). Filters must use this exact spelling.**
-2. **The Total column is male plus female. The small number of intersex people counted in the census is not in this table.**
-3. **Mombasa has a Climate Action Plan for 2023–2050, so its plan is a different type from the other five.**
 ## Status and next steps
-- [x] Set up the project folder and GitHub repository
+- [x] Clean the census data and add quality checks
+- [x] Read five county plans and count keywords
+- [x] Make a first chart comparing counties
+- [ ] Find Lamu's climate plan
+- [ ] Read the sentences that mention women and youth, and label each as vulnerable, beneficiary, or participant/leader
+- [ ] Record whether each mention includes an action, target, budget or responsible office
 
-- [x] Clean the census data for the six coastal counties
-
-- [ ] Summary tables and a bar chart of women and youth by county
-
-- [ ] upload the six county climate action plans and check that their text can be extracted
 ## AI Disclosure
-I used chat to help me edit parts of the README, for example ticking the boxes, making my text bold and how to insert a table.
+I used AI to learn more about how i need to go about the data issues i experienced and how to read pdfs through R.
 
 write README
