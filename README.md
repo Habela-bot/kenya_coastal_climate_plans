@@ -86,4 +86,4 @@ The scripts are Google Colab notebooks written in R. Each one connects to Google
 ## AI Disclosure
 I used AI to learn more about how i need to go about the data issues i experienced and how to read pdfs through R.
 
-write README
+
