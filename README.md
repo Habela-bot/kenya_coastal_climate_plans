@@ -16,11 +16,26 @@ Scope: six coastal counties (Mombasa, Kilifi, Kwale, Lamu, Tana River and Taita-
 File	Description	Source
 ## Data
 
-| File | Description | Source |
-|------|-------------|--------|
-| `raw_data/kenya_census_2019_age_sex_county.csv` | Population by single year of age, five-year age group, sex, county and sub-county, for all 47 counties | Kenya National Bureau of Statistics, 2019 Kenya Population and Housing Census, Volume III, Table 2.3; accessed through the rKenyaCensus R package (table `V3_T2.3`), saved as CSV in November 2026 |
-| `clean_data/census_2019_coastal_counties_clean.csv` | One row per coastal county: male, female and total population, the percentage of women (`women_percentage`), the number of youth aged 18–34 (`youth`) and the percentage of youth (`youth_percentage`) | Made by `scripts/1_data_clean.ipynb` |
-| County Climate Change Action Plans, 2023–2027 *(To be uploaded)* | PDF plans for each county, to be turned into a table of text passages and keyword counts | County governments, through the Council of Governors Maarifa Centre |
+| File | Description | Units | Source |
+|------|-------------|-------|--------|
+| `raw_data/kenya_census_2019_age_sex_county.csv` | Population by age, sex, county and sub-county, all 47 counties | Number of people | Kenya National Bureau of Statistics, 2019 Census, Volume III, Table 2.3, through the rKenyaCensus R package (table `V3_T2.3`) |
+| `clean_data/census_2019_coastal_counties_clean.csv` | One row per coastal county: population by sex, women, and youth aged 18–34 | People and percent | Made by `scripts/1_data_clean.ipynb` |
+| `clean_data/plan_word_counts.csv` | One row per plan: pages, total words, and mentions of "women", "youth" and "vulnerable" | Counts and mentions per 1,000 words | Made by `scripts/2_read_plans.ipynb` |
+
+### County climate plans
+The PDFs are public but not stored in this repository. Download each one and save it in `raw_data/plans/` with the name shown.
+
+| County | Save as | Link |
+|--------|---------|------|
+| Kilifi | `kilifi_cap.pdf` | [PDF](https://www.maarifa.cog.go.ke/sites/default/files/2024-07/Kilifi%20County%20CC%20Action%20Plan%20%282023-2027%29%20Reviewed%20%281%29.pdf) |
+| Kwale | `kwale_cap.pdf` | [PDF](https://www.maarifa.cog.go.ke/sites/default/files/2024-06/Final%20Kwale%20County%20Climate%20Change%20Action%20Plan%202023-2027%20%281%29.pdf) |
+| Taita-Taveta | `taita_cap.pdf` | [PDF](https://www.maarifa.cog.go.ke/sites/default/files/2024-07/Taita%20Taveta%20CCCAP%202023-2027%20-REVISED%20VERSION.pdf) |
+| Tana River | `tana_cap.pdf` | [PDF](https://www.maarifa.cog.go.ke/sites/default/files/2024-07/Tana%20River%20CCCAP%20Final%20%20OCT%202023.pdf) |
+| Mombasa | `mombasa_cap.pdf` | [Download page](https://web.mombasa.go.ke/download/mombasa-county-climate-action-plan-a4-fa/) |
+
+### How the datasets fit together
+
+Both datasets have one row per county. I will join them using county_key in the census table and county in the plans table. Lamu has census data but no climate plan yet, so it is not included in the comparison for now. Joining the two lets me ask whether counties with a larger share of youth mention youth more in their plans, or whether mentions depend more on what each county chooses to prioritize.
 ## Repository structure
 
 ```
